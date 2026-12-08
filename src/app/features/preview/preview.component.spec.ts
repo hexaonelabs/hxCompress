@@ -70,6 +70,12 @@ describe('PreviewComponent', () => {
     expect(screen.getByTestId('saved-percent')).toHaveTextContent('60% saved');
   });
 
+  it('separates the compressed size and the saved percentage with a space', async () => {
+    await setup(READY);
+    const caption = screen.getByRole('figure', { name: 'Compressed' }).querySelector('figcaption');
+    expect(caption?.textContent).toMatch(/400\.0 KB\s+60% saved/);
+  });
+
   it('shows a negative percentage when the result is larger', async () => {
     await setup({ ...READY, compressedSize: 1536 * 1024, savedPercent: -50, noGain: true });
     expect(screen.getByTestId('saved-percent')).toHaveTextContent('-50%');

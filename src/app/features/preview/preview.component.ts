@@ -39,8 +39,7 @@ import { CompressionStore } from '../../state/compression.store';
           }
           <figcaption>
             Compressed
-            <span data-testid="compressed-size">{{ p.status === 'ready' ? bytes(p.compressedSize) : '' }}</span>
-            <span data-testid="saved-percent" class="accent">{{ saved() }}</span>
+            <span data-testid="compressed-size">{{ p.status === 'ready' ? bytes(p.compressedSize) : '' }}</span>&ngsp;<span data-testid="saved-percent" class="accent">{{ saved() }}</span>
           </figcaption>
         </figure>
       </div>
