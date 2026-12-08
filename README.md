@@ -36,6 +36,23 @@ Everything runs locally. No network calls, no accounts, and your original files 
 | Screenshots | Playwright (Chromium) with a mocked Tauri runtime |
 | Package manager | pnpm |
 
+## Download and install
+
+Installers are published on the [Releases page](https://github.com/hexaonelabs/hxCompress/releases). Open the latest release and download the file for your system:
+
+| System | File |
+|--------|------|
+| macOS, Apple Silicon (M1 and later) | `.dmg` with `aarch64` in its name |
+| macOS, Intel | `.dmg` with `x64` in its name |
+| Windows | `-setup.exe` (installer) or `.msi` |
+| Linux | `.AppImage` (any distribution), `.deb` (Debian, Ubuntu) or `.rpm` (Fedora) |
+
+The apps are **not signed yet**, so your system shows a warning the first time you open them. The app is open source and builds come from this repository's CI.
+
+- **macOS**: open the `.dmg` and drag hxcompress to Applications. On first launch, right-click the app, choose **Open**, then confirm. If macOS says the app is damaged, remove the quarantine flag: `xattr -dr com.apple.quarantine /Applications/hxcompress.app`.
+- **Windows**: when SmartScreen shows "Windows protected your PC", click **More info**, then **Run anyway**.
+- **Linux**: for the AppImage, make it executable and run it: `chmod +x hxcompress_*.AppImage && ./hxcompress_*.AppImage`.
+
 ## Getting started
 
 ### Prerequisites
@@ -97,7 +114,26 @@ Tauri APIs are only imported by the `tauri-*` services, and compressor.js only b
 
 ## Quality and CI
 
-Every pull request runs lint, unit tests with coverage, the build, the Rust checks and the Playwright flow. A `CI report` comment is posted automatically with the check results, the coverage table and the screenshots. The pull request template lists the validation criteria.
+Every pull request runs lint, unit tests with coverage, the build, the Rust checks and the Playwright flow. A Linux packaging smoke test (`pnpm tauri build --bundles deb`) also runs, and the pull request title must follow Conventional Commits. A `CI report` comment is posted automatically with the check results, the coverage table and the screenshots. The pull request template lists the validation criteria.
+
+## Releasing
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please). See [ADR-005](spec/03-adr/ADR-005-release-process.md) for the reasoning.
+
+1. Open pull requests with a [Conventional Commit](https://www.conventionalcommits.org) title, for example `feat: add batch rename` or `fix: keep EXIF orientation`. The repository squash-merges, so the title becomes the commit message. A check enforces the format.
+2. After each merge to `main`, a bot opens or updates a **Release PR** that bumps the version and writes the changelog from those commits.
+3. When you want to ship, merge the Release PR. This creates the `vX.Y.Z` tag and the GitHub Release, then builds the installers (macOS Apple Silicon and Intel, Windows, Linux) and attaches them to it.
+
+| Commit title | Version bump |
+|--------------|--------------|
+| `fix: ...` | patch (0.1.0 to 0.1.1) |
+| `feat: ...` | minor (0.1.0 to 0.2.0) |
+| `feat!: ...` or a `BREAKING CHANGE:` footer | major (1.2.0 to 2.0.0) |
+| Before 1.0.0, a breaking change | minor (0.1.0 to 0.2.0) |
+
+`docs`, `perf` and `refactor` appear in the changelog but never raise the bump above a patch. `test`, `build`, `ci`, `chore`, `style` and `revert` are hidden from it.
+
+`package.json` holds the version. The Release PR also updates `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`, `tauri.conf.json` reads it from `package.json`, and CI fails if they drift (`node scripts/check-versions.mjs`). Do not edit versions by hand.
 
 ## Documentation
 

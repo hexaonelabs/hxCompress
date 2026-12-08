@@ -1,0 +1,34 @@
+name: PR title
+
+# The repository squash-merges, so the pull request title becomes the commit message on main and
+# is what release-please reads to compute the next version. It must follow Conventional Commits:
+#   <type>(<optional scope>)!: <description>
+# The Release PR title (`chore(main): release X.Y.Z`) matches this format.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  validate:
+    name: Conventional Commit title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            test
+            build
+            ci
+            chore
+            style
+            revert
