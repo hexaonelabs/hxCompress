@@ -22,6 +22,7 @@ const jobs = [
   ['Build', process.env.JOB_BUILD],
   ['Rust (fmt, clippy)', process.env.JOB_RUST],
   ['E2E screenshots', process.env.JOB_E2E],
+  ['Package (Linux)', process.env.JOB_PACKAGE],
 ];
 
 const lines = ['<!-- hxcompress-ci-report -->', '## CI report', ''];

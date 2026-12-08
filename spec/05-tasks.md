@@ -51,3 +51,11 @@ Legend: owner = implementation agent (IMPL), test agent (TEST), validation agent
 - **T-060** (IMPL) Playwright setup and Tauri mocks: `@playwright/test`, `playwright.config.ts`, `e2e/tauri-mock.init.js` (IPC, events, virtual fs, canvas fixtures), scripts `e2e` and `e2e:install`. AC: `pnpm e2e` runs against the mocked app, production code unchanged.
 - **T-061** (IMPL) Screenshot specs `e2e/screenshots.spec.ts`: 01-empty, 02-files-added, 03-preview-high-quality, 04-preview-low-quality-resized, 05-after-compress-summary, light and dark, with smoke assertions. AC: 10 PNGs produced.
 - **T-062** (IMPL) CI publishing and PR comment: `e2e` job, `scripts/publish-screenshots.sh` (`ci-screenshots` branch, latest sha per PR), `### Screenshots` section in the CI report, `.github/workflows/cleanup-screenshots.yml` on PR close, PR template update. AC: same-repo PR comment embeds the images, fork PRs get a fallback note.
+
+## P7 Releases
+
+- **T-070** (IMPL) release-please setup: `release-please-config.json`, `.release-please-manifest.json` (0.1.0), `src-tauri/tauri.conf.json` reads the version from `../package.json`, `Cargo.toml` and `Cargo.lock` synced via `extra-files`. AC: config parses, jsonpaths update exactly one line each.
+- **T-071** (IMPL) `.github/workflows/release.yml`: `release-please` job (outputs `release_created`, `tag_name`, optional `RELEASE_PLEASE_TOKEN`) and `build` matrix job (macOS Apple Silicon, macOS Intel, Windows, Linux) uploading installers to the existing release with `tauri-action`. AC: no duplicate release, build only when a release was created.
+- **T-072** (IMPL) `.github/workflows/pr-title.yml` enforcing Conventional Commit PR titles, and the PR template line about it. AC: `chore(main): release X.Y.Z` passes.
+- **T-073** (IMPL) `scripts/check-versions.mjs` (package.json, Cargo.toml, Cargo.lock, tauri.conf.json) in the CI `lint` job, plus the `package` job (`pnpm tauri build --bundles deb`) and its row in the CI report. AC: a drifting version fails CI.
+- **T-074** (IMPL) Documentation: README "Download and install" and "Releasing" sections, ADR-005. AC: unsigned-app workarounds and the semver rules are documented; repository settings to enable are listed.

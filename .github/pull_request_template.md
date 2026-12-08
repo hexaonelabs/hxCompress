@@ -10,6 +10,7 @@
 
 A PR is mergeable only when all of these hold (the CI comment below reports the automated ones):
 
+- [ ] The PR title follows Conventional Commits (`feat: ...`, `fix: ...`, `feat!: ...` for a breaking change): it becomes the squash commit message and drives the next version
 - [ ] `pnpm lint` passes with zero warnings
 - [ ] All tests pass and every coverage metric is at least 85%
 - [ ] `pnpm build` passes
