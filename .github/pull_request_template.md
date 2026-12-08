@@ -26,7 +26,7 @@ The `CI report` comment is posted automatically on this PR with the coverage tab
 
 ## Screenshots
 
-<!-- Required for UI changes: before / after screenshots of the app window (light and dark if relevant). Write "N/A" otherwise. -->
+<!-- Front-end screenshots (light and dark) are posted automatically by CI in the `CI report` comment (Chromium with a mocked Tauri runtime). Add manual before / after screenshots here only for behavior that exists only in the native window: the file dialog, WebView-specific rendering (WKWebView). Write "N/A" otherwise. -->
 
 | Before | After |
 |--------|-------|

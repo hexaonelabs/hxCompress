@@ -10,7 +10,9 @@
     "test": "ng test --no-watch",
     "test:watch": "ng test",
     "test:coverage": "ng test --no-watch --coverage",
-    "lint": "ng lint --max-warnings 0"
+    "lint": "ng lint --max-warnings 0",
+    "e2e": "playwright test",
+    "e2e:install": "playwright install chromium"
   },
   "private": true,
   "dependencies": {
@@ -34,11 +36,13 @@
     "@angular/cli": "^22.0.1",
     "@angular/compiler-cli": "^22.0.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.2",
     "@tauri-apps/cli": "^2",
     "@testing-library/angular": "^19.6.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/user-event": "^14.6.14",
+    "@types/node": "^22.20.7",
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",

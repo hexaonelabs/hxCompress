@@ -63,6 +63,38 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
 
+  e2e:
+    name: E2E screenshots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: e2e/screenshots
+          if-no-files-found: ignore
+      # Same-repository pull requests only: forks get a read-only token.
+      - name: Publish screenshots to the ci-screenshots branch
+        id: publish
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('e2e/screenshots/*.png') != ''
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: scripts/publish-screenshots.sh e2e/screenshots
+
   rust:
     name: Rust (fmt, clippy)
     runs-on: ubuntu-latest
@@ -88,7 +120,7 @@ jobs:
   report:
     name: CI report
     runs-on: ubuntu-latest
-    needs: [lint, test, build, rust]
+    needs: [lint, test, build, rust, e2e]
     if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
@@ -106,6 +138,11 @@ jobs:
           JOB_TEST: ${{ needs.test.result }}
           JOB_BUILD: ${{ needs.build.result }}
           JOB_RUST: ${{ needs.rust.result }}
+          JOB_E2E: ${{ needs.e2e.result }}
+          SCREENSHOTS_PUBLISHED: ${{ needs.e2e.outputs.published }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          SHORT_SHA: ${{ github.event.pull_request.head.sha }}
         run: node scripts/coverage-comment.mjs coverage/hxcompress/coverage-summary.json "$COVERAGE_THRESHOLD" > report.md
       - name: Post or update the PR comment
         env:

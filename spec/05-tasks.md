@@ -45,3 +45,9 @@ Legend: owner = implementation agent (IMPL), test agent (TEST), validation agent
 - **T-050** (VALID) Run `pnpm lint`, `pnpm test:coverage` (≥ 85% everywhere), `cargo fmt --check`, `cargo clippy -D warnings`, `pnpm build`. Report failures to the owner agent; do not fix code.
 - **T-051** (IMPL) Replace template README with project README (usage, dev, build).
 - **T-052** (VALID) Commits (conventional, English, with attribution), push and PR only after T-050 is green and only if the user asks for a PR.
+
+## P6 E2E screenshots
+
+- **T-060** (IMPL) Playwright setup and Tauri mocks: `@playwright/test`, `playwright.config.ts`, `e2e/tauri-mock.init.js` (IPC, events, virtual fs, canvas fixtures), scripts `e2e` and `e2e:install`. AC: `pnpm e2e` runs against the mocked app, production code unchanged.
+- **T-061** (IMPL) Screenshot specs `e2e/screenshots.spec.ts`: 01-empty, 02-files-added, 03-preview-high-quality, 04-preview-low-quality-resized, 05-after-compress-summary, light and dark, with smoke assertions. AC: 10 PNGs produced.
+- **T-062** (IMPL) CI publishing and PR comment: `e2e` job, `scripts/publish-screenshots.sh` (`ci-screenshots` branch, latest sha per PR), `### Screenshots` section in the CI report, `.github/workflows/cleanup-screenshots.yml` on PR close, PR template update. AC: same-repo PR comment embeds the images, fork PRs get a fallback note.
