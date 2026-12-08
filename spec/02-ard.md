@@ -32,9 +32,16 @@ Tauri v2 shell (Rust) hosting an Angular 22 SPA in a system WebView. All compres
 | `features/settings-panel` | Quality, max size, format, destination, Compress button, summary |
 | `app.component` | Layout shell only |
 
+Implementation notes (as built):
+- `core/tauri-file-system.service.ts` implements the `FileSystem` interface (injection token `FILE_SYSTEM`); `core/tauri-drag-drop.service.ts` implements `DragDropSource` (token `DRAG_DROP`, uses `getCurrentWebview().onDragDropEvent`).
+- `CompressorService` receives compressorjs through `COMPRESSOR_FACTORY` and the canvas through `CANVAS_FACTORY`, so both are fakeable.
+- `noGain` is computed by the app (`result === file || result.size >= file.size`); compressorjs `strict` alone is not enough (see ADR-003 verification notes).
+- Opening the destination uses opener `revealItemInDir` (no static fs scope needed).
+- Preferences (settings and destination) persist in one `localStorage` key, `hxcompress.preferences`.
+
 Rules:
 - Components are presentational and talk to the store only.
-- Tauri APIs are never imported outside `FileSystemService` (testable with a fake).
+- Tauri APIs are never imported outside the `tauri-*` services (`tauri-file-system.service.ts`, `tauri-drag-drop.service.ts`), which are testable with fakes.
 - compressorjs is never imported outside `CompressorService`.
 
 ## 3. Data flow
@@ -63,7 +70,7 @@ Important behaviours to respect (verify against installed version, task T-003):
 ## 5. Tauri configuration
 
 - Plugins: `tauri-plugin-dialog`, `tauri-plugin-fs`, keep `tauri-plugin-opener`. Remove the template `greet` command.
-- Capabilities (`capabilities/default.json`): `core:default`, `dialog:default`, `fs:allow-read-file`, `fs:allow-write-file`, `fs:allow-exists`, `opener:default`.
+- Capabilities (`capabilities/default.json`): `core:default`, `dialog:default`, `fs:allow-read-file`, `fs:allow-write-file`, `fs:allow-exists`, `fs:allow-stat` (file sizes), `opener:default`.
 - fs scope: reading and writing is only allowed on paths the user picked at runtime through the dialog plugin (dialog selections are added to the fs scope automatically in Tauri v2). No static wildcard like `$HOME/**`.
 - CSP: `default-src 'self'; img-src 'self' blob: data: asset:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost`.
 - Window: 1100×720 default, min 800×600, label `main`.
