@@ -94,6 +94,7 @@
             "coverageReporters": [
               "text",
               "lcov",
+              "json-summary",
               "html"
             ],
             "coverageThresholds": {
