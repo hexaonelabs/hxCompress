@@ -4,21 +4,24 @@
   "version": "0.1.0",
   "identifier": "com.hexaonelabs.hxcompress",
   "build": {
-    "beforeDevCommand": "bun run start",
+    "beforeDevCommand": "pnpm start",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build",
+    "beforeBuildCommand": "pnpm build",
     "frontendDist": "../dist/hxcompress/browser"
   },
   "app": {
     "windows": [
       {
+        "label": "main",
         "title": "hxcompress",
-        "width": 800,
-        "height": 600
+        "width": 1100,
+        "height": 720,
+        "minWidth": 800,
+        "minHeight": 600
       }
     ],
     "security": {
-      "csp": null
+      "csp": "default-src 'self'; img-src 'self' blob: data: asset:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost"
     }
   },
   "bundle": {
