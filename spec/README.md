@@ -21,9 +21,9 @@ Desktop app (Tauri v2 + Angular) that wraps [compressor.js](https://github.com/f
 - Exposed settings: **quality (0–1)**, **max width / max height**, **output format (JPEG / PNG / WebP)**.
 - Tooling: **pnpm**, **Vitest + Testing Library**, **ESLint**, coverage gate **≥ 85%**.
 
-## Known state of the repo (analysis, 2026-12-08)
+## Known state of the repo at analysis time (2026-12-08, before implementation)
 
-- Not a git repository yet. Dependencies never installed. No lockfile.
+- Only the template was committed. Dependencies never installed. No lockfile.
 - Still the stock Tauri + Angular template (`greet` command, logos).
 - `compressorjs`, `@tauri-apps/plugin-dialog`, `@tauri-apps/plugin-fs` not installed.
 - `tauri.conf.json` calls `bun run ...` while pnpm is the chosen manager: must be aligned (task T-001).

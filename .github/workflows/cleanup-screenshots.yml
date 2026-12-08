@@ -1,0 +1,55 @@
+name: Cleanup screenshots
+
+# Removes pr-<number>/ from the ci-screenshots branch when a pull request is closed or merged.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cleanup-screenshots-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Remove PR screenshots
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Remove pr folder from ci-screenshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "Invalid PR number" >&2; exit 1; }
+          BRANCH=ci-screenshots
+          git init -q .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          for attempt in 1 2 3 4 5; do
+            if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+              echo "No $BRANCH branch, nothing to clean."
+              exit 0
+            fi
+            git fetch -q --no-tags --depth 1 origin "$BRANCH"
+            git checkout -q -B "$BRANCH" FETCH_HEAD
+            if [ ! -d "pr-${PR_NUMBER}" ]; then
+              echo "No folder pr-${PR_NUMBER}, nothing to clean."
+              exit 0
+            fi
+            git rm -r -q "pr-${PR_NUMBER}"
+            git commit -q -m "Remove screenshots of closed PR #${PR_NUMBER}"
+            if git push origin "HEAD:refs/heads/${BRANCH}"; then
+              echo "Removed pr-${PR_NUMBER}/"
+              exit 0
+            fi
+            echo "Push failed (attempt ${attempt}), retrying after refetch..." >&2
+            sleep $((attempt * 2))
+          done
+          echo "Could not clean screenshots after 5 attempts" >&2
+          exit 1
