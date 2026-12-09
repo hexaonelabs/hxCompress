@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>hxCompress</title>
+  <rect width="200" height="200" rx="46" fill="#0b5cd5"/>
+  <path d="M48 72 L80 100 L48 128 M152 72 L120 100 L152 128 M100 64 V136" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
