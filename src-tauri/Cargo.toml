@@ -1,6 +1,6 @@
 [package]
 name = "hxcompress"
-version = "0.2.0"
+version = "0.3.0"
 description = "Minimal desktop image compressor built on compressor.js"
 authors = ["you"]
 edition = "2024"

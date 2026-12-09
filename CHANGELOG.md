@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/hexaonelabs/hxCompress/compare/v0.2.0...v0.3.0) (2026-12-09)
+
+
+### Features
+
+* add hxCompress logo and app icons ([#4](https://github.com/hexaonelabs/hxCompress/issues/4)) ([3ab5bfb](https://github.com/hexaonelabs/hxCompress/commit/3ab5bfbbaaa798195e25fca5a54822e6d8d481bc))
+
 ## [0.2.0](https://github.com/hexaonelabs/hxCompress/compare/v0.1.0...v0.2.0) (2026-12-08)
 
 
