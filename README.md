@@ -1,4 +1,6 @@
-# hxCompress
+<p align="center"><img src="src/assets/logo.svg" alt="hxCompress logo" width="96" height="96" /></p>
+
+<h1 align="center">hxCompress</h1>
 
 A minimal desktop app to reduce the weight of your images. It wraps [compressor.js](https://github.com/fengyuanchen/compressorjs) in a simple interface: pick images, tune a few settings, check the before/after preview, then write the compressed files to the folder of your choice.
 
